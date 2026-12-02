@@ -42,7 +42,7 @@ const messageResponse = await client.messages.send({
   from_number: 'REPLACE_ME',
 });
 
-console.log(messageResponse.seat_id);
+console.log(messageResponse.reaction_target_guid);
 ```
 
 ### Request & Response types
@@ -188,7 +188,7 @@ const { data: messageResponse, response: raw } = await client.messages
   })
   .withResponse();
 console.log(raw.headers.get('X-My-Header'));
-console.log(messageResponse.seat_id);
+console.log(messageResponse.reaction_target_guid);
 ```
 
 ### Logging

@@ -346,8 +346,8 @@ export interface MessageResponse {
 
   /**
    * Present as true only for positively identified inbound reaction additions or
-   * removals on supported V2 lines. The handle identifies the reaction event and
-   * cannot be an inline-reply target. Absence does not establish replyability.
+   * removals. The handle identifies the reaction event and cannot be an inline-reply
+   * target. Absence does not establish replyability.
    */
   is_reaction?: boolean;
 
@@ -379,6 +379,34 @@ export interface MessageResponse {
    * success can refine an earlier uncertain outcome.
    */
   processing?: MessageResponse.Processing;
+
+  /**
+   * False for an addition; true for a removal of the indicated reaction.
+   */
+  reaction_removed?: boolean;
+
+  /**
+   * Apple's GUID of the message reacted to, not a Sendblue message_handle. Present
+   * with the other structured reaction fields.
+   */
+  reaction_target_guid?: string;
+
+  /**
+   * Sendblue handle of the verified original in the same account and conversation.
+   * Omitted when the original is unknown, ambiguous or out of scope.
+   */
+  reaction_target_message_handle?: string;
+
+  /**
+   * Zero-based Apple part index of the target. Whole-message reactions use 0.
+   */
+  reaction_target_part?: number;
+
+  /**
+   * Standard reaction name (love, like, dislike, laugh, emphasize, question) or the
+   * exact emoji.
+   */
+  reaction_type?: string;
 
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
@@ -711,8 +739,8 @@ export namespace MessageRetrieveResponse {
 
     /**
      * Present as true only for positively identified inbound reaction additions or
-     * removals on supported V2 lines. The handle identifies the reaction event and
-     * cannot be an inline-reply target. Absence does not establish replyability.
+     * removals. The handle identifies the reaction event and cannot be an inline-reply
+     * target. Absence does not establish replyability.
      */
     is_reaction?: boolean;
 
@@ -759,6 +787,34 @@ export namespace MessageRetrieveResponse {
      * success can refine an earlier uncertain outcome.
      */
     processing?: Data.Processing;
+
+    /**
+     * False for an addition; true for a removal of the indicated reaction.
+     */
+    reaction_removed?: boolean;
+
+    /**
+     * Apple's GUID of the message reacted to, not a Sendblue message_handle. Present
+     * with the other structured reaction fields.
+     */
+    reaction_target_guid?: string;
+
+    /**
+     * Sendblue handle of the verified original in the same account and conversation.
+     * Omitted when the original is unknown, ambiguous or out of scope.
+     */
+    reaction_target_message_handle?: string;
+
+    /**
+     * Zero-based Apple part index of the target. Whole-message reactions use 0.
+     */
+    reaction_target_part?: number;
+
+    /**
+     * Standard reaction name (love, like, dislike, laugh, emphasize, question) or the
+     * exact emoji.
+     */
+    reaction_type?: string;
 
     /**
      * Immediate parent of an iMessage inline reply. The target must belong to the same
@@ -998,8 +1054,8 @@ export namespace MessageListResponse {
 
     /**
      * Present as true only for positively identified inbound reaction additions or
-     * removals on supported V2 lines. The handle identifies the reaction event and
-     * cannot be an inline-reply target. Absence does not establish replyability.
+     * removals. The handle identifies the reaction event and cannot be an inline-reply
+     * target. Absence does not establish replyability.
      */
     is_reaction?: boolean;
 
@@ -1046,6 +1102,34 @@ export namespace MessageListResponse {
      * success can refine an earlier uncertain outcome.
      */
     processing?: Data.Processing;
+
+    /**
+     * False for an addition; true for a removal of the indicated reaction.
+     */
+    reaction_removed?: boolean;
+
+    /**
+     * Apple's GUID of the message reacted to, not a Sendblue message_handle. Present
+     * with the other structured reaction fields.
+     */
+    reaction_target_guid?: string;
+
+    /**
+     * Sendblue handle of the verified original in the same account and conversation.
+     * Omitted when the original is unknown, ambiguous or out of scope.
+     */
+    reaction_target_message_handle?: string;
+
+    /**
+     * Zero-based Apple part index of the target. Whole-message reactions use 0.
+     */
+    reaction_target_part?: number;
+
+    /**
+     * Standard reaction name (love, like, dislike, laugh, emphasize, question) or the
+     * exact emoji.
+     */
+    reaction_type?: string;
 
     /**
      * Immediate parent of an iMessage inline reply. The target must belong to the same

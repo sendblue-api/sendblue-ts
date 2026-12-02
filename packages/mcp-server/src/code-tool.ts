@@ -22,7 +22,7 @@ async function run(client) {
     from_number: 'REPLACE_ME',
   });
 
-  console.log(messageResponse.seat_id);
+  console.log(messageResponse.reaction_target_guid);
 }
 \`\`\`
 
