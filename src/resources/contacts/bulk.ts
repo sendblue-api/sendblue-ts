@@ -69,6 +69,16 @@ export namespace BulkCreateResponse {
      * Per-item failure message.
      */
     error: string;
+
+    /**
+     * Compatibility alias for error_code.
+     */
+    code?: 'INVALID_PHONE_NUMBER' | 'NO_SENDING_LINE';
+
+    /**
+     * Optional reason for an invalid number or missing sending line.
+     */
+    error_code?: 'INVALID_PHONE_NUMBER' | 'NO_SENDING_LINE';
   }
 }
 
