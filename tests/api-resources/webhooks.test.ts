@@ -57,6 +57,7 @@ describe('resource webhooks', () => {
         outbound: ['https://example.com'],
         receive: ['https://example.com'],
         typing_indicator: ['https://example.com'],
+        voice_memo_transcription: ['https://example.com'],
       },
     });
   });

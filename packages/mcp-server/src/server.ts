@@ -28,7 +28,7 @@ export const newMcpServer = async ({
   new McpServer(
     {
       name: 'sendblue_api',
-      version: '3.24.8',
+      version: '3.24.9',
     },
     {
       instructions: await getInstructions({ stainlessApiKey, customInstructionsPath }),

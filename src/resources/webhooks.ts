@@ -132,6 +132,13 @@ export namespace WebhookCreateResponse {
      * Webhooks for typing indicator events
      */
     typing_indicator?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * Opt in to voice_memo_transcription.completed and
+     * voice_memo_transcription.unavailable. Deduplicate by event_id. Each notification
+     * includes message_handle and voice_memo_transcription.
+     */
+    voice_memo_transcription?: Array<string | WebhooksAPI.WebhookConfiguration>;
   }
 }
 
@@ -200,6 +207,13 @@ export namespace WebhookUpdateResponse {
      * Webhooks for typing indicator events
      */
     typing_indicator?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * Opt in to voice_memo_transcription.completed and
+     * voice_memo_transcription.unavailable. Deduplicate by event_id. Each notification
+     * includes message_handle and voice_memo_transcription.
+     */
+    voice_memo_transcription?: Array<string | WebhooksAPI.WebhookConfiguration>;
   }
 }
 
@@ -266,6 +280,13 @@ export namespace WebhookListResponse {
      * Webhooks for typing indicator events
      */
     typing_indicator?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * Opt in to voice_memo_transcription.completed and
+     * voice_memo_transcription.unavailable. Deduplicate by event_id. Each notification
+     * includes message_handle and voice_memo_transcription.
+     */
+    voice_memo_transcription?: Array<string | WebhooksAPI.WebhookConfiguration>;
   }
 }
 
@@ -299,6 +320,7 @@ export interface WebhookCreateParams {
     | 'call_completed'
     | 'inbound_call'
     | 'contact_profile'
+    | 'voice_memo_transcription'
     | 'contact_created';
 }
 
@@ -363,6 +385,13 @@ export namespace WebhookUpdateParams {
      * Webhooks for typing indicator events
      */
     typing_indicator?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * Opt in to voice_memo_transcription.completed and
+     * voice_memo_transcription.unavailable. Deduplicate by event_id. Each notification
+     * includes message_handle and voice_memo_transcription.
+     */
+    voice_memo_transcription?: Array<string | WebhooksAPI.WebhookConfiguration>;
   }
 }
 
@@ -385,6 +414,7 @@ export interface WebhookDeleteParams {
     | 'call_completed'
     | 'inbound_call'
     | 'contact_profile'
+    | 'voice_memo_transcription'
     | 'contact_created';
 }
 

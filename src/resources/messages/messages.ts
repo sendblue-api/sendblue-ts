@@ -231,6 +231,12 @@ export interface MessageContent {
    * Recipient phone number
    */
   to_number?: string;
+
+  /**
+   * Available for eligible inbound voice messages. Delivery and playback do not wait
+   * for transcription. Absent for unsupported messages.
+   */
+  voice_memo_transcription?: MessageContent.VoiceMemoTranscription;
 }
 
 export namespace MessageContent {
@@ -288,6 +294,19 @@ export namespace MessageContent {
      * Opaque Apple thread-originator part descriptor
      */
     part?: string;
+  }
+
+  /**
+   * Available for eligible inbound voice messages. Delivery and playback do not wait
+   * for transcription. Absent for unsupported messages.
+   */
+  export interface VoiceMemoTranscription {
+    status: 'pending' | 'completed' | 'unavailable';
+
+    /**
+     * The sender's words when completed, otherwise null.
+     */
+    text: string | null;
   }
 }
 
@@ -464,6 +483,12 @@ export interface MessageResponse {
    * Message that originated an iMessage inline-reply thread.
    */
   thread_originator?: MessageResponse.ThreadOriginator;
+
+  /**
+   * Available for eligible inbound voice messages. Delivery and playback do not wait
+   * for transcription. Absent for unsupported messages.
+   */
+  voice_memo_transcription?: MessageResponse.VoiceMemoTranscription;
 }
 
 export namespace MessageResponse {
@@ -659,6 +684,19 @@ export namespace MessageResponse {
      * Opaque Apple thread-originator part descriptor
      */
     part?: string;
+  }
+
+  /**
+   * Available for eligible inbound voice messages. Delivery and playback do not wait
+   * for transcription. Absent for unsupported messages.
+   */
+  export interface VoiceMemoTranscription {
+    status: 'pending' | 'completed' | 'unavailable';
+
+    /**
+     * The sender's words when completed, otherwise null.
+     */
+    text: string | null;
   }
 }
 
@@ -885,6 +923,12 @@ export namespace MessageRetrieveResponse {
     to_number?: string;
 
     /**
+     * Available for eligible inbound voice messages. Delivery and playback do not wait
+     * for transcription. Absent for unsupported messages.
+     */
+    voice_memo_transcription?: Data.VoiceMemoTranscription;
+
+    /**
      * Whether the message was downgraded from iMessage to SMS
      */
     was_downgraded?: boolean;
@@ -971,6 +1015,19 @@ export namespace MessageRetrieveResponse {
        * Opaque Apple thread-originator part descriptor
        */
       part?: string;
+    }
+
+    /**
+     * Available for eligible inbound voice messages. Delivery and playback do not wait
+     * for transcription. Absent for unsupported messages.
+     */
+    export interface VoiceMemoTranscription {
+      status: 'pending' | 'completed' | 'unavailable';
+
+      /**
+       * The sender's words when completed, otherwise null.
+       */
+      text: string | null;
     }
   }
 }
@@ -1200,6 +1257,12 @@ export namespace MessageListResponse {
     to_number?: string;
 
     /**
+     * Available for eligible inbound voice messages. Delivery and playback do not wait
+     * for transcription. Absent for unsupported messages.
+     */
+    voice_memo_transcription?: Data.VoiceMemoTranscription;
+
+    /**
      * Whether the message was downgraded from iMessage to SMS
      */
     was_downgraded?: boolean;
@@ -1286,6 +1349,19 @@ export namespace MessageListResponse {
        * Opaque Apple thread-originator part descriptor
        */
       part?: string;
+    }
+
+    /**
+     * Available for eligible inbound voice messages. Delivery and playback do not wait
+     * for transcription. Absent for unsupported messages.
+     */
+    export interface VoiceMemoTranscription {
+      status: 'pending' | 'completed' | 'unavailable';
+
+      /**
+       * The sender's words when completed, otherwise null.
+       */
+      text: string | null;
     }
   }
 
