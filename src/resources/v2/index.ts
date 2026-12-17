@@ -10,9 +10,13 @@ export {
 } from './groups';
 export {
   Seats,
+  type SeatCreateResponse,
   type SeatRetrieveResponse,
+  type SeatUpdateResponse,
   type SeatListResponse,
   type SeatCountResponse,
+  type SeatCreateParams,
+  type SeatUpdateParams,
   type SeatListParams,
   type SeatCountParams,
 } from './seats';

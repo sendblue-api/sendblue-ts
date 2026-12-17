@@ -1158,6 +1158,43 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'create',
+    endpoint: '/api/v2/seats',
+    httpMethod: 'post',
+    summary: 'Create a teammate',
+    description:
+      'Seat writes are disabled by default. Use the current live API keys for an enabled company.\nSend an `Idempotency-Key` UUID. Save it with the request and reuse it for retries.\nCreate one member, optionally set their call forwarding number, and choose whether\nto send an invitation email. The seat can exist even if email delivery fails.\nUse the returned `seat_id` for later changes.\n',
+    stainlessPath: '(resource) v2.seats > (method) create',
+    qualified: 'client.v2.seats.create',
+    params: [
+      'email: string;',
+      'Idempotency-Key: string;',
+      'forwarding_number?: string;',
+      "role?: 'member';",
+      'send_invitation?: boolean;',
+    ],
+    response:
+      "{ seat: { email: string; forwarding_number: string; invitation_email_delivery: 'sent' | 'queued' | 'skipped' | 'failed' | 'unknown'; seat_id: string; }; status: 'OK'; }",
+    markdown:
+      "## create\n\n`client.v2.seats.create(email: string, Idempotency-Key: string, forwarding_number?: string, role?: 'member', send_invitation?: boolean): { seat: object; status: 'OK'; }`\n\n**post** `/api/v2/seats`\n\nSeat writes are disabled by default. Use the current live API keys for an enabled company.\nSend an `Idempotency-Key` UUID. Save it with the request and reuse it for retries.\nCreate one member, optionally set their call forwarding number, and choose whether\nto send an invitation email. The seat can exist even if email delivery fails.\nUse the returned `seat_id` for later changes.\n\n\n### Parameters\n\n- `email: string`\n\n- `Idempotency-Key: string`\n\n- `forwarding_number?: string`\n  Individual forwarding destination in E.164 format. Omit to leave it unset.\n\n- `role?: 'member'`\n\n- `send_invitation?: boolean`\n  Set to false to create the seat without sending an invitation email.\n\n### Returns\n\n- `{ seat: { email: string; forwarding_number: string; invitation_email_delivery: 'sent' | 'queued' | 'skipped' | 'failed' | 'unknown'; seat_id: string; }; status: 'OK'; }`\n\n  - `seat: { email: string; forwarding_number: string; invitation_email_delivery: 'sent' | 'queued' | 'skipped' | 'failed' | 'unknown'; seat_id: string; }`\n  - `status: 'OK'`\n\n### Example\n\n```typescript\nimport SendblueAPI from 'sendblue';\n\nconst client = new SendblueAPI();\n\nconst seat = await client.v2.seats.create({ email: 'rep@example.com', 'Idempotency-Key': '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e' });\n\nconsole.log(seat);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.v2.seats.create',
+        example:
+          "import SendblueAPI from 'sendblue';\n\nconst client = new SendblueAPI({\n  apiKey: process.env['SENDBLUE_API_API_KEY'], // This is the default and can be omitted\n  apiSecret: process.env['SENDBLUE_API_API_SECRET'], // This is the default and can be omitted\n});\n\nconst seat = await client.v2.seats.create({\n  email: 'rep@example.com',\n  'Idempotency-Key': '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',\n});\n\nconsole.log(seat.seat);",
+      },
+      http: {
+        example:
+          'curl https://api.sendblue.co/api/v2/seats \\\n    -H \'Content-Type: application/json\' \\\n    -H "sb-api-key-id: $SENDBLUE_API_API_KEY" \\\n    -H "sb-api-secret-key: $SENDBLUE_API_API_SECRET" \\\n    -d \'{\n          "email": "rep@example.com",\n          "forwarding_number": "+12125550123"\n        }\'',
+      },
+      python: {
+        method: 'v2.seats.create',
+        example:
+          'import os\nfrom sendblue_api import SendblueAPI\n\nclient = SendblueAPI(\n    api_key=os.environ.get("SENDBLUE_API_API_KEY"),  # This is the default and can be omitted\n    api_secret=os.environ.get("SENDBLUE_API_API_SECRET"),  # This is the default and can be omitted\n)\nseat = client.v2.seats.create(\n    email="rep@example.com",\n    idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",\n)\nprint(seat.seat)',
+      },
+    },
+  },
+  {
     name: 'list',
     endpoint: '/api/v2/seats',
     httpMethod: 'get',
@@ -1245,6 +1282,36 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'v2.seats.retrieve',
         example:
           'import os\nfrom sendblue_api import SendblueAPI\n\nclient = SendblueAPI(\n    api_key=os.environ.get("SENDBLUE_API_API_KEY"),  # This is the default and can be omitted\n    api_secret=os.environ.get("SENDBLUE_API_API_SECRET"),  # This is the default and can be omitted\n)\nseat = client.v2.seats.retrieve(\n    "seat_id",\n)\nprint(seat.seat)',
+      },
+    },
+  },
+  {
+    name: 'update',
+    endpoint: '/api/v2/seats/{seat_id}',
+    httpMethod: 'patch',
+    summary: "Set or clear a teammate's forwarding number",
+    description:
+      "Seat writes are disabled by default. Use the current live API keys for an enabled company.\nSend an `Idempotency-Key` UUID. Save it with the request and reuse it for retries.\nThis changes the destination for calls routed to the assigned teammate.\nIt leaves the Sendblue line's fallback number and the company's forwarding settings unchanged.\n",
+    stainlessPath: '(resource) v2.seats > (method) update',
+    qualified: 'client.v2.seats.update',
+    params: ['seat_id: string;', 'forwarding_number: string;', 'Idempotency-Key: string;'],
+    response: "{ seat: { email: string; forwarding_number: string; seat_id: string; }; status: 'OK'; }",
+    markdown:
+      "## update\n\n`client.v2.seats.update(seat_id: string, forwarding_number: string, Idempotency-Key: string): { seat: object; status: 'OK'; }`\n\n**patch** `/api/v2/seats/{seat_id}`\n\nSeat writes are disabled by default. Use the current live API keys for an enabled company.\nSend an `Idempotency-Key` UUID. Save it with the request and reuse it for retries.\nThis changes the destination for calls routed to the assigned teammate.\nIt leaves the Sendblue line's fallback number and the company's forwarding settings unchanged.\n\n\n### Parameters\n\n- `seat_id: string`\n\n- `forwarding_number: string`\n  Use E.164 format to set the destination or JSON null to clear it.\n\n- `Idempotency-Key: string`\n\n### Returns\n\n- `{ seat: { email: string; forwarding_number: string; seat_id: string; }; status: 'OK'; }`\n\n  - `seat: { email: string; forwarding_number: string; seat_id: string; }`\n  - `status: 'OK'`\n\n### Example\n\n```typescript\nimport SendblueAPI from 'sendblue';\n\nconst client = new SendblueAPI();\n\nconst seat = await client.v2.seats.update('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', { forwarding_number: '+12125550124', 'Idempotency-Key': '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e' });\n\nconsole.log(seat);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.v2.seats.update',
+        example:
+          "import SendblueAPI from 'sendblue';\n\nconst client = new SendblueAPI({\n  apiKey: process.env['SENDBLUE_API_API_KEY'], // This is the default and can be omitted\n  apiSecret: process.env['SENDBLUE_API_API_SECRET'], // This is the default and can be omitted\n});\n\nconst seat = await client.v2.seats.update('182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e', {\n  forwarding_number: '+12125550124',\n  'Idempotency-Key': '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',\n});\n\nconsole.log(seat.seat);",
+      },
+      http: {
+        example:
+          'curl https://api.sendblue.co/api/v2/seats/$SEAT_ID \\\n    -X PATCH \\\n    -H \'Content-Type: application/json\' \\\n    -H "sb-api-key-id: $SENDBLUE_API_API_KEY" \\\n    -H "sb-api-secret-key: $SENDBLUE_API_API_SECRET" \\\n    -d \'{\n          "forwarding_number": "+12125550124"\n        }\'',
+      },
+      python: {
+        method: 'v2.seats.update',
+        example:
+          'import os\nfrom sendblue_api import SendblueAPI\n\nclient = SendblueAPI(\n    api_key=os.environ.get("SENDBLUE_API_API_KEY"),  # This is the default and can be omitted\n    api_secret=os.environ.get("SENDBLUE_API_API_SECRET"),  # This is the default and can be omitted\n)\nseat = client.v2.seats.update(\n    seat_id="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",\n    forwarding_number="+12125550124",\n    idempotency_key="182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",\n)\nprint(seat.seat)',
       },
     },
   },

@@ -171,13 +171,17 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/v2/seats.ts">SeatCreateResponse</a></code>
 - <code><a href="./src/resources/v2/seats.ts">SeatRetrieveResponse</a></code>
+- <code><a href="./src/resources/v2/seats.ts">SeatUpdateResponse</a></code>
 - <code><a href="./src/resources/v2/seats.ts">SeatListResponse</a></code>
 - <code><a href="./src/resources/v2/seats.ts">SeatCountResponse</a></code>
 
 Methods:
 
+- <code title="post /api/v2/seats">client.v2.seats.<a href="./src/resources/v2/seats.ts">create</a>({ ...params }) -> SeatCreateResponse</code>
 - <code title="get /api/v2/seats/{seat_id}">client.v2.seats.<a href="./src/resources/v2/seats.ts">retrieve</a>(seatID) -> SeatRetrieveResponse</code>
+- <code title="patch /api/v2/seats/{seat_id}">client.v2.seats.<a href="./src/resources/v2/seats.ts">update</a>(seatID, { ...params }) -> SeatUpdateResponse</code>
 - <code title="get /api/v2/seats">client.v2.seats.<a href="./src/resources/v2/seats.ts">list</a>({ ...params }) -> SeatListResponse</code>
 - <code title="get /api/v2/seats/count">client.v2.seats.<a href="./src/resources/v2/seats.ts">count</a>({ ...params }) -> SeatCountResponse</code>
 
