@@ -14,9 +14,13 @@ import * as SeatsAPI from './seats';
 import {
   SeatCountParams,
   SeatCountResponse,
+  SeatCreateParams,
+  SeatCreateResponse,
   SeatListParams,
   SeatListResponse,
   SeatRetrieveResponse,
+  SeatUpdateParams,
+  SeatUpdateResponse,
   Seats,
 } from './seats';
 import * as TotpAPI from './totp/totp';
@@ -37,9 +41,13 @@ export declare namespace V2 {
 
   export {
     Seats as Seats,
+    type SeatCreateResponse as SeatCreateResponse,
     type SeatRetrieveResponse as SeatRetrieveResponse,
+    type SeatUpdateResponse as SeatUpdateResponse,
     type SeatListResponse as SeatListResponse,
     type SeatCountResponse as SeatCountResponse,
+    type SeatCreateParams as SeatCreateParams,
+    type SeatUpdateParams as SeatUpdateParams,
     type SeatListParams as SeatListParams,
     type SeatCountParams as SeatCountParams,
   };

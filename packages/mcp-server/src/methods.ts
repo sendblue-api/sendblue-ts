@@ -203,9 +203,21 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/api/v2/totp/secrets/{secret_id}',
   },
   {
+    clientCallName: 'client.v2.seats.create',
+    fullyQualifiedName: 'v2.seats.create',
+    httpMethod: 'post',
+    httpPath: '/api/v2/seats',
+  },
+  {
     clientCallName: 'client.v2.seats.retrieve',
     fullyQualifiedName: 'v2.seats.retrieve',
     httpMethod: 'get',
+    httpPath: '/api/v2/seats/{seat_id}',
+  },
+  {
+    clientCallName: 'client.v2.seats.update',
+    fullyQualifiedName: 'v2.seats.update',
+    httpMethod: 'patch',
     httpPath: '/api/v2/seats/{seat_id}',
   },
   {
