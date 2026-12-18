@@ -56,9 +56,14 @@ describe('resource webhooks', () => {
         line_blocked: ['https://example.com'],
         outbound: ['https://example.com'],
         receive: ['https://example.com'],
+        secret: 'secret',
+        signingMode: 'legacy',
         typing_indicator: ['https://example.com'],
+        verify: ['https://example.com'],
         voice_memo_transcription: ['https://example.com'],
       },
+      confirmedSigningMode: 'legacy',
+      expectedRevision: '210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26',
     });
   });
 
