@@ -22,7 +22,13 @@ export class Webhooks extends APIResource {
   }
 
   /**
-   * Replace all webhooks for the account. This overwrites existing webhooks.
+   * Without expectedRevision, replace all subscriptions including omitted types.
+   * Self-service mode changes require an unrestricted live credential, the revision
+   * from GET and a matching confirmedSigningMode. Leave the mode unchanged on edits.
+   * Keep all intended subscriptions and signing keys, including any legacy account
+   * secret returned by GET. Omitting a fallback key can leave destinations unsigned.
+   * With expectedRevision, reject stale edits and retain unrecognized stored fields.
+   * A Verify-only update preserves other subscriptions.
    */
   update(body: WebhookUpdateParams, options?: RequestOptions): APIPromise<WebhookUpdateResponse> {
     return this._client.put('/api/account/webhooks', { body, ...options });
@@ -70,6 +76,10 @@ export interface WebhookConfiguration {
 export interface WebhookCreateResponse {
   message?: string;
 
+  rawBodySigningAvailable?: boolean;
+
+  rawBodySigningSelfService?: boolean;
+
   status?: string;
 
   webhooks?: WebhookCreateResponse.Webhooks;
@@ -99,7 +109,7 @@ export namespace WebhookCreateResponse {
     contact_profile?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
-     * Global secret applied to all webhooks
+     * Signing fallback when a destination has no secret
      */
     globalSecret?: string;
 
@@ -129,9 +139,27 @@ export namespace WebhookCreateResponse {
     receive?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
+     * Legacy account signing key used when neither the destination nor globalSecret
+     * supplies a key. Preserve this value exactly on replacement.
+     */
+    secret?: string;
+
+    /**
+     * Account-wide signing format. Omission preserves the existing mode.
+     */
+    signingMode?: 'legacy' | 'raw_body_sha256';
+
+    /**
      * Webhooks for typing indicator events
      */
     typing_indicator?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * One public HTTPS URL for Sendblue Verify events. The server issues the signing
+     * secret for a new URL, keeps it for the same URL and ignores any caller-supplied
+     * secret.
+     */
+    verify?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
      * Opt in to voice_memo_transcription.completed and
@@ -144,6 +172,15 @@ export namespace WebhookCreateResponse {
 
 export interface WebhookUpdateResponse {
   message?: string;
+
+  rawBodySigningAvailable?: boolean;
+
+  rawBodySigningSelfService?: boolean;
+
+  /**
+   * Webhook revision after this update.
+   */
+  revision?: string;
 
   status?: string;
 
@@ -174,7 +211,7 @@ export namespace WebhookUpdateResponse {
     contact_profile?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
-     * Global secret applied to all webhooks
+     * Signing fallback when a destination has no secret
      */
     globalSecret?: string;
 
@@ -204,9 +241,27 @@ export namespace WebhookUpdateResponse {
     receive?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
+     * Legacy account signing key used when neither the destination nor globalSecret
+     * supplies a key. Preserve this value exactly on replacement.
+     */
+    secret?: string;
+
+    /**
+     * Account-wide signing format. Omission preserves the existing mode.
+     */
+    signingMode?: 'legacy' | 'raw_body_sha256';
+
+    /**
      * Webhooks for typing indicator events
      */
     typing_indicator?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * One public HTTPS URL for Sendblue Verify events. The server issues the signing
+     * secret for a new URL, keeps it for the same URL and ignores any caller-supplied
+     * secret.
+     */
+    verify?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
      * Opt in to voice_memo_transcription.completed and
@@ -218,7 +273,30 @@ export namespace WebhookUpdateResponse {
 }
 
 export interface WebhookListResponse {
+  /**
+   * Whether the account has an existing staff enrollment for raw-body signing.
+   */
+  rawBodySigningAvailable?: boolean;
+
+  /**
+   * When true, a confirmed versioned PUT may change account-wide signing. Visibility
+   * never changes the saved mode.
+   */
+  rawBodySigningSelfService?: boolean;
+
+  /**
+   * Opaque webhook revision for conditional PUT. Omitted for line-scoped
+   * credentials.
+   */
+  revision?: string;
+
   status?: string;
+
+  /**
+   * Webhook types accepted by this API for the current credentials. Line-scoped
+   * tokens only support receive.
+   */
+  supportedTypes?: Array<string>;
 
   webhooks?: WebhookListResponse.Webhooks;
 }
@@ -247,7 +325,7 @@ export namespace WebhookListResponse {
     contact_profile?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
-     * Global secret applied to all webhooks
+     * Signing fallback when a destination has no secret
      */
     globalSecret?: string;
 
@@ -277,9 +355,27 @@ export namespace WebhookListResponse {
     receive?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
+     * Legacy account signing key used when neither the destination nor globalSecret
+     * supplies a key. Preserve this value exactly on replacement.
+     */
+    secret?: string;
+
+    /**
+     * Account-wide signing format. Omission preserves the existing mode.
+     */
+    signingMode?: 'legacy' | 'raw_body_sha256';
+
+    /**
      * Webhooks for typing indicator events
      */
     typing_indicator?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * One public HTTPS URL for Sendblue Verify events. The server issues the signing
+     * secret for a new URL, keeps it for the same URL and ignores any caller-supplied
+     * secret.
+     */
+    verify?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
      * Opt in to voice_memo_transcription.completed and
@@ -321,11 +417,24 @@ export interface WebhookCreateParams {
     | 'inbound_call'
     | 'contact_profile'
     | 'voice_memo_transcription'
-    | 'contact_created';
+    | 'contact_created'
+    | 'verify';
 }
 
 export interface WebhookUpdateParams {
   webhooks: WebhookUpdateParams.Webhooks;
+
+  /**
+   * For a deliberate self-service switch only. Requires expectedRevision and the
+   * same webhooks.signingMode. New self-service raw activations require a global
+   * signing key.
+   */
+  confirmedSigningMode?: 'legacy' | 'raw_body_sha256';
+
+  /**
+   * Optional webhook revision from GET. Omit for unconditional replacement.
+   */
+  expectedRevision?: string;
 }
 
 export namespace WebhookUpdateParams {
@@ -352,7 +461,7 @@ export namespace WebhookUpdateParams {
     contact_profile?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
-     * Global secret applied to all webhooks
+     * Signing fallback when a destination has no secret
      */
     globalSecret?: string;
 
@@ -382,9 +491,27 @@ export namespace WebhookUpdateParams {
     receive?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
+     * Legacy account signing key used when neither the destination nor globalSecret
+     * supplies a key. Preserve this value exactly on replacement.
+     */
+    secret?: string;
+
+    /**
+     * Account-wide signing format. Omission preserves the existing mode.
+     */
+    signingMode?: 'legacy' | 'raw_body_sha256';
+
+    /**
      * Webhooks for typing indicator events
      */
     typing_indicator?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * One public HTTPS URL for Sendblue Verify events. The server issues the signing
+     * secret for a new URL, keeps it for the same URL and ignores any caller-supplied
+     * secret.
+     */
+    verify?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
      * Opt in to voice_memo_transcription.completed and
@@ -415,7 +542,8 @@ export interface WebhookDeleteParams {
     | 'inbound_call'
     | 'contact_profile'
     | 'voice_memo_transcription'
-    | 'contact_created';
+    | 'contact_created'
+    | 'verify';
 }
 
 export declare namespace Webhooks {
