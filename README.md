@@ -112,6 +112,11 @@ Certain errors will be automatically retried 2 times by default, with a short ex
 Connection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,
 429 Rate Limit, and >=500 Internal errors will all be retried by default.
 
+GET requests to `/api/check-capabilities` and `/api/check-rcs-availability` default
+to zero retries, including on connection failures. A lookup can consume quota even
+if the response is lost. Set `maxRetries` on the individual request to opt in.
+The SDK honors `x-should-retry: false` even when you request retries.
+
 You can use the `maxRetries` option to configure or disable this:
 
 <!-- prettier-ignore -->
@@ -154,7 +159,7 @@ await client.messages.send({
 
 On timeout, an `APIConnectionTimeoutError` is thrown.
 
-Note that requests which time out will be [retried twice by default](#retries).
+Timeouts follow the same [retry policy](#retries) as other transient errors.
 
 ## Advanced Usage
 

@@ -465,7 +465,11 @@ export class SendblueAPI {
     retryOfRequestLogID: string | undefined,
   ): Promise<APIResponseProps> {
     const options = await optionsInput;
-    const maxRetries = options.maxRetries ?? this.maxRetries;
+    // A live lookup can consume quota even if the connection drops before we receive the result.
+    const path = isAbsoluteURL(options.path) ? new URL(options.path).pathname : options.path;
+    const liveLookup =
+      options.method === 'get' && /^\/api\/check-(?:capabilities|rcs-availability)\/?(?:[?#]|$)/i.test(path);
+    const maxRetries = options.maxRetries ?? (liveLookup ? 0 : this.maxRetries);
     if (retriesRemaining == null) {
       retriesRemaining = maxRetries;
     }
