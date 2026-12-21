@@ -34,7 +34,15 @@ import {
   LocationWatchParams,
   LocationWatchResponse,
 } from './resources/location';
-import { LookupLookupNumberParams, LookupLookupNumberResponse, Lookups } from './resources/lookups';
+import {
+  LookupCheckCapabilitiesParams,
+  LookupCheckCapabilitiesResponse,
+  LookupCheckRcsAvailabilityParams,
+  LookupCheckRcsAvailabilityResponse,
+  LookupLookupNumberParams,
+  LookupLookupNumberResponse,
+  Lookups,
+} from './resources/lookups';
 import { MediaObjectUploadParams, MediaObjectUploadResponse, MediaObjects } from './resources/media-objects';
 import {
   RequestLocation,
@@ -958,7 +966,11 @@ export declare namespace SendblueAPI {
 
   export {
     Lookups as Lookups,
+    type LookupCheckCapabilitiesResponse as LookupCheckCapabilitiesResponse,
+    type LookupCheckRcsAvailabilityResponse as LookupCheckRcsAvailabilityResponse,
     type LookupLookupNumberResponse as LookupLookupNumberResponse,
+    type LookupCheckCapabilitiesParams as LookupCheckCapabilitiesParams,
+    type LookupCheckRcsAvailabilityParams as LookupCheckRcsAvailabilityParams,
     type LookupLookupNumberParams as LookupLookupNumberParams,
   };
 

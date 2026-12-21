@@ -118,6 +118,8 @@ const fuse = new Fuse(
     'client.groups.modify',
     'client.groups.sendMessage',
     'client.mediaObjects.upload',
+    'client.lookups.checkCapabilities',
+    'client.lookups.checkRcsAvailability',
     'client.lookups.lookupNumber',
     'client.typingIndicators.send',
     'client.contacts.count',

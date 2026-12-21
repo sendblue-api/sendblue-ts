@@ -71,6 +71,18 @@ export const sdkMethods: SdkMethod[] = [
     httpPath: '/api/upload-media-object',
   },
   {
+    clientCallName: 'client.lookups.checkCapabilities',
+    fullyQualifiedName: 'lookups.checkCapabilities',
+    httpMethod: 'get',
+    httpPath: '/api/check-capabilities',
+  },
+  {
+    clientCallName: 'client.lookups.checkRcsAvailability',
+    fullyQualifiedName: 'lookups.checkRcsAvailability',
+    httpMethod: 'get',
+    httpPath: '/api/check-rcs-availability',
+  },
+  {
     clientCallName: 'client.lookups.lookupNumber',
     fullyQualifiedName: 'lookups.lookupNumber',
     httpMethod: 'get',

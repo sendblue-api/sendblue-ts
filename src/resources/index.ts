@@ -48,7 +48,15 @@ export {
   type LocationListParams,
   type LocationWatchParams,
 } from './location';
-export { Lookups, type LookupLookupNumberResponse, type LookupLookupNumberParams } from './lookups';
+export {
+  Lookups,
+  type LookupCheckCapabilitiesResponse,
+  type LookupCheckRcsAvailabilityResponse,
+  type LookupLookupNumberResponse,
+  type LookupCheckCapabilitiesParams,
+  type LookupCheckRcsAvailabilityParams,
+  type LookupLookupNumberParams,
+} from './lookups';
 export { MediaObjects, type MediaObjectUploadResponse, type MediaObjectUploadParams } from './media-objects';
 export {
   Messages,

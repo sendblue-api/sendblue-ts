@@ -449,6 +449,66 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     },
   },
   {
+    name: 'check_capabilities',
+    endpoint: '/api/check-capabilities',
+    httpMethod: 'get',
+    summary: 'Check iMessage and RCS reachability together',
+    description:
+      'Check both services on one eligible sending line without sending a message.\nSupply from_number to use your dedicated line. A line-scoped temporary token must specify a permitted line.\nWithout from_number, the check uses your sole dedicated line. For accounts with zero or multiple\ndedicated lines, Sendblue samples an eligible fleet line and returns null for from_number.\nA selected line is never replaced on failure. Each admitted request consumes one lookup.\nA null service result means unknown. Neither a positive result nor the timestamp guarantees delivery.\n',
+    stainlessPath: '(resource) lookups > (method) check_capabilities',
+    qualified: 'client.lookups.checkCapabilities',
+    params: ['number: string;', 'from_number?: string;'],
+    response: '{ checked_at: string; from_number: string; imessage: boolean; number: string; rcs: boolean; }',
+    markdown:
+      "## check_capabilities\n\n`client.lookups.checkCapabilities(number: string, from_number?: string): { checked_at: string; from_number: string; imessage: boolean; number: string; rcs: boolean; }`\n\n**get** `/api/check-capabilities`\n\nCheck both services on one eligible sending line without sending a message.\nSupply from_number to use your dedicated line. A line-scoped temporary token must specify a permitted line.\nWithout from_number, the check uses your sole dedicated line. For accounts with zero or multiple\ndedicated lines, Sendblue samples an eligible fleet line and returns null for from_number.\nA selected line is never replaced on failure. Each admitted request consumes one lookup.\nA null service result means unknown. Neither a positive result nor the timestamp guarantees delivery.\n\n\n### Parameters\n\n- `number: string`\n  Recipient phone number in E.164 format.\n\n- `from_number?: string`\n  Dedicated Sendblue number in E.164 format.\n\n### Returns\n\n- `{ checked_at: string; from_number: string; imessage: boolean; number: string; rcs: boolean; }`\n\n  - `checked_at: string`\n  - `from_number: string`\n  - `imessage: boolean`\n  - `number: string`\n  - `rcs: boolean`\n\n### Example\n\n```typescript\nimport SendblueAPI from 'sendblue';\n\nconst client = new SendblueAPI();\n\nconst response = await client.lookups.checkCapabilities({ number: '+14155550100' });\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.lookups.checkCapabilities',
+        example:
+          "import SendblueAPI from 'sendblue';\n\nconst client = new SendblueAPI({\n  apiKey: process.env['SENDBLUE_API_API_KEY'], // This is the default and can be omitted\n  apiSecret: process.env['SENDBLUE_API_API_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.lookups.checkCapabilities({ number: '+14155550100' });\n\nconsole.log(response.checked_at);",
+      },
+      http: {
+        example:
+          'curl https://api.sendblue.co/api/check-capabilities \\\n    -H "sb-api-key-id: $SENDBLUE_API_API_KEY" \\\n    -H "sb-api-secret-key: $SENDBLUE_API_API_SECRET"',
+      },
+      python: {
+        method: 'lookups.check_capabilities',
+        example:
+          'import os\nfrom sendblue_api import SendblueAPI\n\nclient = SendblueAPI(\n    api_key=os.environ.get("SENDBLUE_API_API_KEY"),  # This is the default and can be omitted\n    api_secret=os.environ.get("SENDBLUE_API_API_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.lookups.check_capabilities(\n    number="+14155550100",\n)\nprint(response.checked_at)',
+      },
+    },
+  },
+  {
+    name: 'check_rcs_availability',
+    endpoint: '/api/check-rcs-availability',
+    httpMethod: 'get',
+    summary: 'Check RCS reachability from a dedicated line',
+    description:
+      'Ask the specified line whether the recipient is reachable over RCS. A negative result\nreturns false. A failed lookup leaves reachability unknown. Each admitted request consumes\none lookup. This check does not send a message or set the service for a future send.\n',
+    stainlessPath: '(resource) lookups > (method) check_rcs_availability',
+    qualified: 'client.lookups.checkRcsAvailability',
+    params: ['from_number: string;', 'number: string;'],
+    response: '{ available: boolean; from_number: string; number: string; }',
+    markdown:
+      "## check_rcs_availability\n\n`client.lookups.checkRcsAvailability(from_number: string, number: string): { available: boolean; from_number: string; number: string; }`\n\n**get** `/api/check-rcs-availability`\n\nAsk the specified line whether the recipient is reachable over RCS. A negative result\nreturns false. A failed lookup leaves reachability unknown. Each admitted request consumes\none lookup. This check does not send a message or set the service for a future send.\n\n\n### Parameters\n\n- `from_number: string`\n  Dedicated Sendblue number in E.164 format.\n\n- `number: string`\n  Recipient phone number in E.164 format.\n\n### Returns\n\n- `{ available: boolean; from_number: string; number: string; }`\n\n  - `available: boolean`\n  - `from_number: string`\n  - `number: string`\n\n### Example\n\n```typescript\nimport SendblueAPI from 'sendblue';\n\nconst client = new SendblueAPI();\n\nconst response = await client.lookups.checkRcsAvailability({ from_number: '+14155550101', number: '+14155550100' });\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.lookups.checkRcsAvailability',
+        example:
+          "import SendblueAPI from 'sendblue';\n\nconst client = new SendblueAPI({\n  apiKey: process.env['SENDBLUE_API_API_KEY'], // This is the default and can be omitted\n  apiSecret: process.env['SENDBLUE_API_API_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.lookups.checkRcsAvailability({\n  from_number: '+14155550101',\n  number: '+14155550100',\n});\n\nconsole.log(response.available);",
+      },
+      http: {
+        example:
+          'curl https://api.sendblue.co/api/check-rcs-availability \\\n    -H "sb-api-key-id: $SENDBLUE_API_API_KEY" \\\n    -H "sb-api-secret-key: $SENDBLUE_API_API_SECRET"',
+      },
+      python: {
+        method: 'lookups.check_rcs_availability',
+        example:
+          'import os\nfrom sendblue_api import SendblueAPI\n\nclient = SendblueAPI(\n    api_key=os.environ.get("SENDBLUE_API_API_KEY"),  # This is the default and can be omitted\n    api_secret=os.environ.get("SENDBLUE_API_API_SECRET"),  # This is the default and can be omitted\n)\nresponse = client.lookups.check_rcs_availability(\n    from_number="+14155550101",\n    number="+14155550100",\n)\nprint(response.available)',
+      },
+    },
+  },
+  {
     name: 'send',
     endpoint: '/api/send-typing-indicator',
     httpMethod: 'post',
