@@ -59,14 +59,10 @@ Methods:
 
 Types:
 
-- <code><a href="./src/resources/lookups.ts">LookupCheckCapabilitiesResponse</a></code>
-- <code><a href="./src/resources/lookups.ts">LookupCheckRcsAvailabilityResponse</a></code>
 - <code><a href="./src/resources/lookups.ts">LookupLookupNumberResponse</a></code>
 
 Methods:
 
-- <code title="get /api/check-capabilities">client.lookups.<a href="./src/resources/lookups.ts">checkCapabilities</a>({ ...params }) -> LookupCheckCapabilitiesResponse</code>
-- <code title="get /api/check-rcs-availability">client.lookups.<a href="./src/resources/lookups.ts">checkRcsAvailability</a>({ ...params }) -> LookupCheckRcsAvailabilityResponse</code>
 - <code title="get /api/evaluate-service">client.lookups.<a href="./src/resources/lookups.ts">lookupNumber</a>({ ...params }) -> LookupLookupNumberResponse</code>
 
 # TypingIndicators

@@ -34,15 +34,7 @@ import {
   LocationWatchParams,
   LocationWatchResponse,
 } from './resources/location';
-import {
-  LookupCheckCapabilitiesParams,
-  LookupCheckCapabilitiesResponse,
-  LookupCheckRcsAvailabilityParams,
-  LookupCheckRcsAvailabilityResponse,
-  LookupLookupNumberParams,
-  LookupLookupNumberResponse,
-  Lookups,
-} from './resources/lookups';
+import { LookupLookupNumberParams, LookupLookupNumberResponse, Lookups } from './resources/lookups';
 import { MediaObjectUploadParams, MediaObjectUploadResponse, MediaObjects } from './resources/media-objects';
 import {
   RequestLocation,
@@ -473,7 +465,11 @@ export class SendblueAPI {
     retryOfRequestLogID: string | undefined,
   ): Promise<APIResponseProps> {
     const options = await optionsInput;
-    const maxRetries = options.maxRetries ?? this.maxRetries;
+    // A live lookup can consume quota even if the connection drops before we receive the result.
+    const path = isAbsoluteURL(options.path) ? new URL(options.path).pathname : options.path;
+    const liveLookup =
+      options.method === 'get' && /^\/api\/check-(?:capabilities|rcs-availability)\/?(?:[?#]|$)/i.test(path);
+    const maxRetries = options.maxRetries ?? (liveLookup ? 0 : this.maxRetries);
     if (retriesRemaining == null) {
       retriesRemaining = maxRetries;
     }
@@ -984,11 +980,7 @@ export declare namespace SendblueAPI {
 
   export {
     Lookups as Lookups,
-    type LookupCheckCapabilitiesResponse as LookupCheckCapabilitiesResponse,
-    type LookupCheckRcsAvailabilityResponse as LookupCheckRcsAvailabilityResponse,
     type LookupLookupNumberResponse as LookupLookupNumberResponse,
-    type LookupCheckCapabilitiesParams as LookupCheckCapabilitiesParams,
-    type LookupCheckRcsAvailabilityParams as LookupCheckRcsAvailabilityParams,
     type LookupLookupNumberParams as LookupLookupNumberParams,
   };
 
