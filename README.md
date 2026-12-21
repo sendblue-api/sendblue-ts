@@ -45,6 +45,31 @@ const messageResponse = await client.messages.send({
 console.log(messageResponse.reaction_target_guid);
 ```
 
+### Check iMessage and RCS
+
+Use `checkCapabilities` to check both services in one request without sending a message.
+Pass E.164 phone numbers. Each service can be `true`, `false`, or `null` (unknown).
+Both can be reachable at the same time. A lookup cannot guarantee delivery.
+
+```ts
+const result = await client.lookups.checkCapabilities({
+  number: '+14155550100',
+  from_number: '+14155550101',
+});
+
+console.log(result.imessage, result.rcs, result.checked_at);
+```
+
+If you omit `from_number`, Sendblue uses your sole dedicated line. With zero or multiple
+dedicated lines, it samples the fleet and returns `from_number: null`. A lookup bound
+to a line stays on that line even if it is unavailable.
+
+For RCS alone, call `client.lookups.checkRcsAvailability({ number, from_number })`.
+Both parameters are required and the result includes an `available` boolean.
+For either operation, HTTP 502 means the lookup was inconclusive and HTTP 503 means
+the lookup was unavailable. Handle these as errors and keep them distinct from `false`.
+The existing `client.lookups.lookupNumber({ number })` still accepts phone numbers and email addresses.
+
 ### Request & Response types
 
 This library includes TypeScript definitions for all request params and response fields. You may import and use them like so:
@@ -112,6 +137,10 @@ Certain errors will be automatically retried 2 times by default, with a short ex
 Connection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,
 429 Rate Limit, and >=500 Internal errors will all be retried by default.
 
+`lookups.checkCapabilities` and `lookups.checkRcsAvailability` default to zero retries
+because an admitted lookup can consume quota even if the result is inconclusive.
+Set `maxRetries` on the individual request to opt in.
+
 You can use the `maxRetries` option to configure or disable this:
 
 <!-- prettier-ignore -->
@@ -154,7 +183,7 @@ await client.messages.send({
 
 On timeout, an `APIConnectionTimeoutError` is thrown.
 
-Note that requests which time out will be [retried twice by default](#retries).
+Timeouts follow the same [retry policy](#retries) as other transient errors.
 
 ## Advanced Usage
 
