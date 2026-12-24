@@ -35,12 +35,12 @@ export class Groups extends APIResource {
   }
 
   /**
-   * Send a message to a group of recipients (beta feature)
+   * Send a text, single-media, or carousel (`media_urls`) message to a group of
+   * recipients. Provide at least one of `content`, `media_url`, or `media_urls`.
    *
    * @example
    * ```ts
    * const messageResponse = await client.groups.sendMessage({
-   *   content: 'Hello, everyone!',
    *   from_number: '+19998887777',
    * });
    * ```
@@ -122,11 +122,6 @@ export interface GroupModifyParams {
 
 export interface GroupSendMessageParams {
   /**
-   * Body param: Message text content
-   */
-  content: string;
-
-  /**
    * Body param: **REQUIRED** - The phone number to send from. Must be one of your
    * registered Sendblue phone numbers in E.164 format. Without this parameter, the
    * message will fail to send.
@@ -134,14 +129,27 @@ export interface GroupSendMessageParams {
   from_number: string;
 
   /**
+   * Body param: Message text content
+   */
+  content?: string;
+
+  /**
    * Body param: Unique identifier for an existing group
    */
   group_id?: string;
 
   /**
-   * Body param: URL of media file to send
+   * Body param: URL of a single media file to send (mutually exclusive with
+   * `media_urls`)
    */
   media_url?: string;
+
+  /**
+   * Body param: Array of 2–20 HTTPS media URLs to send as a single swipeable
+   * iMessage group carousel (requires a V3 Mac line; mutually exclusive with
+   * `media_url`)
+   */
+  media_urls?: Array<string>;
 
   /**
    * Body param: Array of recipient phone numbers in E.164 format
