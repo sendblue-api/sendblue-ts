@@ -37,10 +37,7 @@ describe('resource groups', () => {
 
   // Mock server tests are disabled
   test.skip('sendMessage: only required params', async () => {
-    const responsePromise = client.groups.sendMessage({
-      content: 'Hello, everyone!',
-      from_number: '+19998887777',
-    });
+    const responsePromise = client.groups.sendMessage({ from_number: '+19998887777' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -53,10 +50,11 @@ describe('resource groups', () => {
   // Mock server tests are disabled
   test.skip('sendMessage: required and optional params', async () => {
     const response = await client.groups.sendMessage({
-      content: 'Hello, everyone!',
       from_number: '+19998887777',
+      content: 'Hello, everyone!',
       group_id: 'group_123456',
       media_url: 'https://example.com/image.jpg',
+      media_urls: ['https://example.com/image1.jpg', 'https://example.com/image2.jpg'],
       numbers: ['+19998887777', '+18887776666'],
       reply_to: { message_handle: 'msg_parent123', part_index: 0 },
       seat_id: '550e8400-e29b-41d4-a716-446655440000',

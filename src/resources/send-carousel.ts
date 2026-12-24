@@ -10,9 +10,11 @@ import { RequestOptions } from '../internal/request-options';
  */
 export class SendCarousel extends APIResource {
   /**
-   * Send a carousel of images to a single recipient. Requires a V2 (Mac Mini) line.
-   * The carousel must contain between 2 and 20 HTTPS image URLs. For sending a
-   * single image, use `/api/send-message` with `media_url` instead.
+   * Send a swipeable carousel of 2 to 20 HTTPS media URLs to either a single
+   * recipient (`number`) or an iMessage group (`group_id` or `numbers`). 1:1
+   * carousels require a V2/V3 Mac line. Group carousels require a V3 Mac line
+   * (`v3-*`). For sending a single image, use `/api/send-message` or
+   * `/api/send-group-message` with `media_url` instead.
    *
    * @example
    * ```ts
@@ -23,7 +25,6 @@ export class SendCarousel extends APIResource {
    *     'https://example.com/image2.jpg',
    *     'https://example.com/image3.jpg',
    *   ],
-   *   number: '+19998887777',
    * });
    * ```
    */
@@ -123,8 +124,8 @@ export namespace SendCarouselSendResponse {
 
 export interface SendCarouselSendParams {
   /**
-   * Body param: Your Sendblue phone number in E.164 format (must be a V2/Mac Mini
-   * line)
+   * Body param: Your Sendblue phone number in E.164 format (Mac line for 1:1; V3 Mac
+   * line for group carousels)
    */
   from_number: string;
 
@@ -134,19 +135,32 @@ export interface SendCarouselSendParams {
   media_urls: Array<string>;
 
   /**
-   * Body param: Recipient phone number in E.164 format
-   */
-  number: string;
-
-  /**
    * Body param: Optional caption; formatting ranges index this exact text.
    */
   content?: string;
 
   /**
+   * Body param: Existing group ID for a group carousel (requires a V3 Mac line;
+   * mutually exclusive with `number`)
+   */
+  group_id?: string;
+
+  /**
    * Body param: Additional metadata to attach to the message
    */
   metadata?: unknown;
+
+  /**
+   * Body param: Recipient phone number in E.164 format for a 1:1 carousel (mutually
+   * exclusive with `group_id`/`numbers`)
+   */
+  number?: string;
+
+  /**
+   * Body param: Array of recipient phone numbers in E.164 format for a group
+   * carousel (requires a V3 Mac line; mutually exclusive with `number`)
+   */
+  numbers?: Array<string>;
 
   /**
    * Body param: Immediate parent of an iMessage inline reply. The target must belong
