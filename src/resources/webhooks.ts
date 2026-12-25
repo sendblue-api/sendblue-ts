@@ -139,6 +139,11 @@ export namespace WebhookCreateResponse {
     receive?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
+     * Webhooks for seat created events
+     */
+    seat_created?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
      * Legacy account signing key used when neither the destination nor globalSecret
      * supplies a key. Preserve this value exactly on replacement.
      */
@@ -239,6 +244,11 @@ export namespace WebhookUpdateResponse {
      * Webhooks for inbound message events
      */
     receive?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * Webhooks for seat created events
+     */
+    seat_created?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
      * Legacy account signing key used when neither the destination nor globalSecret
@@ -355,6 +365,11 @@ export namespace WebhookListResponse {
     receive?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
+     * Webhooks for seat created events
+     */
+    seat_created?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
      * Legacy account signing key used when neither the destination nor globalSecret
      * supplies a key. Preserve this value exactly on replacement.
      */
@@ -418,6 +433,7 @@ export interface WebhookCreateParams {
     | 'contact_profile'
     | 'voice_memo_transcription'
     | 'contact_created'
+    | 'seat_created'
     | 'verify';
 }
 
@@ -491,6 +507,11 @@ export namespace WebhookUpdateParams {
     receive?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
+     * Webhooks for seat created events
+     */
+    seat_created?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
      * Legacy account signing key used when neither the destination nor globalSecret
      * supplies a key. Preserve this value exactly on replacement.
      */
@@ -543,6 +564,7 @@ export interface WebhookDeleteParams {
     | 'contact_profile'
     | 'voice_memo_transcription'
     | 'contact_created'
+    | 'seat_created'
     | 'verify';
 }
 
