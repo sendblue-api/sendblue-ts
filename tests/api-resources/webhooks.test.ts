@@ -56,6 +56,7 @@ describe('resource webhooks', () => {
         line_blocked: ['https://example.com'],
         outbound: ['https://example.com'],
         receive: ['https://example.com'],
+        seat_created: ['https://example.com'],
         secret: 'secret',
         signingMode: 'legacy',
         typing_indicator: ['https://example.com'],
