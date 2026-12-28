@@ -109,6 +109,14 @@ export namespace WebhookCreateResponse {
     contact_profile?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
+     * Signed confirmation that a deletion request's in-scope data was deleted and
+     * verified. Every destination must be signed by a per-URL secret, globalSecret or
+     * secret; a save that drops the account secret a destination relied on keeps that
+     * destination signed with it. Deduplicate by event_id.
+     */
+    data_deletion_completed?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
      * Signing fallback when a destination has no secret
      */
     globalSecret?: string;
@@ -214,6 +222,14 @@ export namespace WebhookUpdateResponse {
      * Webhooks for durable contact-profile publication completion and failure events
      */
     contact_profile?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * Signed confirmation that a deletion request's in-scope data was deleted and
+     * verified. Every destination must be signed by a per-URL secret, globalSecret or
+     * secret; a save that drops the account secret a destination relied on keeps that
+     * destination signed with it. Deduplicate by event_id.
+     */
+    data_deletion_completed?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
      * Signing fallback when a destination has no secret
@@ -335,6 +351,14 @@ export namespace WebhookListResponse {
     contact_profile?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
+     * Signed confirmation that a deletion request's in-scope data was deleted and
+     * verified. Every destination must be signed by a per-URL secret, globalSecret or
+     * secret; a save that drops the account secret a destination relied on keeps that
+     * destination signed with it. Deduplicate by event_id.
+     */
+    data_deletion_completed?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
      * Signing fallback when a destination has no secret
      */
     globalSecret?: string;
@@ -434,7 +458,8 @@ export interface WebhookCreateParams {
     | 'voice_memo_transcription'
     | 'contact_created'
     | 'seat_created'
-    | 'verify';
+    | 'verify'
+    | 'data_deletion_completed';
 }
 
 export interface WebhookUpdateParams {
@@ -475,6 +500,14 @@ export namespace WebhookUpdateParams {
      * Webhooks for durable contact-profile publication completion and failure events
      */
     contact_profile?: Array<string | WebhooksAPI.WebhookConfiguration>;
+
+    /**
+     * Signed confirmation that a deletion request's in-scope data was deleted and
+     * verified. Every destination must be signed by a per-URL secret, globalSecret or
+     * secret; a save that drops the account secret a destination relied on keeps that
+     * destination signed with it. Deduplicate by event_id.
+     */
+    data_deletion_completed?: Array<string | WebhooksAPI.WebhookConfiguration>;
 
     /**
      * Signing fallback when a destination has no secret
@@ -565,7 +598,8 @@ export interface WebhookDeleteParams {
     | 'voice_memo_transcription'
     | 'contact_created'
     | 'seat_created'
-    | 'verify';
+    | 'verify'
+    | 'data_deletion_completed';
 }
 
 export declare namespace Webhooks {
