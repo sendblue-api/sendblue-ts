@@ -189,7 +189,8 @@ export interface MessageContent {
 
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line.
+   * account, conversation, and sending line. In a group, any of your V3 Mac lines
+   * that is a member can also reply to a message another of your lines received.
    */
   reply_to?: MessageContent.ReplyTo;
 
@@ -263,7 +264,8 @@ export namespace MessageContent {
 
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line.
+   * account, conversation, and sending line. In a group, any of your V3 Mac lines
+   * that is a member can also reply to a message another of your lines received.
    */
   export interface ReplyTo {
     /**
@@ -429,7 +431,8 @@ export interface MessageResponse {
 
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line.
+   * account, conversation, and sending line. In a group, any of your V3 Mac lines
+   * that is a member can also reply to a message another of your lines received.
    */
   reply_to?: MessageResponse.ReplyTo;
 
@@ -653,7 +656,8 @@ export namespace MessageResponse {
 
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line.
+   * account, conversation, and sending line. In a group, any of your V3 Mac lines
+   * that is a member can also reply to a message another of your lines received.
    */
   export interface ReplyTo {
     /**
@@ -856,7 +860,8 @@ export namespace MessageRetrieveResponse {
 
     /**
      * Immediate parent of an iMessage inline reply. The target must belong to the same
-     * account, conversation, and sending line.
+     * account, conversation, and sending line. In a group, any of your V3 Mac lines
+     * that is a member can also reply to a message another of your lines received.
      */
     reply_to?: Data.ReplyTo;
 
@@ -984,7 +989,8 @@ export namespace MessageRetrieveResponse {
 
     /**
      * Immediate parent of an iMessage inline reply. The target must belong to the same
-     * account, conversation, and sending line.
+     * account, conversation, and sending line. In a group, any of your V3 Mac lines
+     * that is a member can also reply to a message another of your lines received.
      */
     export interface ReplyTo {
       /**
@@ -1190,7 +1196,8 @@ export namespace MessageListResponse {
 
     /**
      * Immediate parent of an iMessage inline reply. The target must belong to the same
-     * account, conversation, and sending line.
+     * account, conversation, and sending line. In a group, any of your V3 Mac lines
+     * that is a member can also reply to a message another of your lines received.
      */
     reply_to?: Data.ReplyTo;
 
@@ -1318,7 +1325,8 @@ export namespace MessageListResponse {
 
     /**
      * Immediate parent of an iMessage inline reply. The target must belong to the same
-     * account, conversation, and sending line.
+     * account, conversation, and sending line. In a group, any of your V3 Mac lines
+     * that is a member can also reply to a message another of your lines received.
      */
     export interface ReplyTo {
       /**

@@ -158,7 +158,9 @@ export interface GroupSendMessageParams {
 
   /**
    * Body param: Immediate parent of an iMessage inline reply. The target must belong
-   * to the same account, conversation, and sending line.
+   * to the same account, conversation, and sending line. In a group, any of your V3
+   * Mac lines that is a member can also reply to a message another of your lines
+   * received.
    */
   reply_to?: GroupSendMessageParams.ReplyTo;
 
@@ -194,7 +196,8 @@ export interface GroupSendMessageParams {
 export namespace GroupSendMessageParams {
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line.
+   * account, conversation, and sending line. In a group, any of your V3 Mac lines
+   * that is a member can also reply to a message another of your lines received.
    */
   export interface ReplyTo {
     /**

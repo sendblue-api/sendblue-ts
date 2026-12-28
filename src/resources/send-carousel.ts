@@ -73,7 +73,8 @@ export interface SendCarouselSendResponse {
 
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line.
+   * account, conversation, and sending line. In a group, any of your V3 Mac lines
+   * that is a member can also reply to a message another of your lines received.
    */
   reply_to?: SendCarouselSendResponse.ReplyTo;
 
@@ -88,7 +89,8 @@ export interface SendCarouselSendResponse {
 export namespace SendCarouselSendResponse {
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line.
+   * account, conversation, and sending line. In a group, any of your V3 Mac lines
+   * that is a member can also reply to a message another of your lines received.
    */
   export interface ReplyTo {
     /**
@@ -164,7 +166,9 @@ export interface SendCarouselSendParams {
 
   /**
    * Body param: Immediate parent of an iMessage inline reply. The target must belong
-   * to the same account, conversation, and sending line.
+   * to the same account, conversation, and sending line. In a group, any of your V3
+   * Mac lines that is a member can also reply to a message another of your lines
+   * received.
    */
   reply_to?: SendCarouselSendParams.ReplyTo;
 
@@ -223,7 +227,8 @@ export interface SendCarouselSendParams {
 export namespace SendCarouselSendParams {
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line.
+   * account, conversation, and sending line. In a group, any of your V3 Mac lines
+   * that is a member can also reply to a message another of your lines received.
    */
   export interface ReplyTo {
     /**
