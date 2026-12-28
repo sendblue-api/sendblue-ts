@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.24.18](https://github.com/sendblue-api/sendblue-ts/compare/v3.24.17...v3.24.18) (2026-12-28)
+
+
+### Bug Fixes
+
+* regenerate clients from source 5c1e6d6ac75d ([9a69274](https://github.com/sendblue-api/sendblue-ts/commit/9a692745a2199329d5af69229227c1c6462ba1fc))
+
 ## [3.24.17](https://github.com/sendblue-api/sendblue-ts/compare/v3.24.16...v3.24.17) (2026-12-28)
 
 
