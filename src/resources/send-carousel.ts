@@ -73,8 +73,10 @@ export interface SendCarouselSendResponse {
 
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line. In a group, any of your V3 Mac lines
-   * that is a member can also reply to a message another of your lines received.
+   * account, conversation, and sending line. In a group, any of your lines that is a
+   * member can also reply to a message another of your lines received or sent. Wait
+   * until a message you sent has status `SENT` or `DELIVERED` before you reply to
+   * it.
    */
   reply_to?: SendCarouselSendResponse.ReplyTo;
 
@@ -89,8 +91,10 @@ export interface SendCarouselSendResponse {
 export namespace SendCarouselSendResponse {
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line. In a group, any of your V3 Mac lines
-   * that is a member can also reply to a message another of your lines received.
+   * account, conversation, and sending line. In a group, any of your lines that is a
+   * member can also reply to a message another of your lines received or sent. Wait
+   * until a message you sent has status `SENT` or `DELIVERED` before you reply to
+   * it.
    */
   export interface ReplyTo {
     /**
@@ -166,9 +170,10 @@ export interface SendCarouselSendParams {
 
   /**
    * Body param: Immediate parent of an iMessage inline reply. The target must belong
-   * to the same account, conversation, and sending line. In a group, any of your V3
-   * Mac lines that is a member can also reply to a message another of your lines
-   * received.
+   * to the same account, conversation, and sending line. In a group, any of your
+   * lines that is a member can also reply to a message another of your lines
+   * received or sent. Wait until a message you sent has status `SENT` or `DELIVERED`
+   * before you reply to it.
    */
   reply_to?: SendCarouselSendParams.ReplyTo;
 
@@ -227,8 +232,10 @@ export interface SendCarouselSendParams {
 export namespace SendCarouselSendParams {
   /**
    * Immediate parent of an iMessage inline reply. The target must belong to the same
-   * account, conversation, and sending line. In a group, any of your V3 Mac lines
-   * that is a member can also reply to a message another of your lines received.
+   * account, conversation, and sending line. In a group, any of your lines that is a
+   * member can also reply to a message another of your lines received or sent. Wait
+   * until a message you sent has status `SENT` or `DELIVERED` before you reply to
+   * it.
    */
   export interface ReplyTo {
     /**
